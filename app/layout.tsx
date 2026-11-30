@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-GH6YRN6LNR" strategy="afterInteractive" />
         <Script id="gtag-init" strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GH6YRN6LNR');`,
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-GH6YRN6LNR');gtag('config','G-E7DJJB6E4D');`,
           }}
         />
         {/* Meta Pixel */}
@@ -78,6 +78,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script id="x-pixel" strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');twq('config','r5gy0');`,
+          }}
+        />
+        {/* Google Tag Manager and the OpenAI ads pixel: the same ids as
+            warminboxes.com, so a visitor is one audience across every site.
+            The second gtag config above sends page views to the warminboxes.com
+            GA4 property too, where the order is placed. */}
+        <Script id="gtm" strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N4S35S8Z');`,
+          }}
+        />
+        <noscript>
+          <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N4S35S8Z" height="0" width="0" style={{ display: "none", visibility: "hidden" }} />
+        </noscript>
+        <Script id="openai-pixel" strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `!function(w,d){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var s=d.createElement('script');s.async=true;s.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';d.head.appendChild(s)}(window,document);oaiq("init",{pixelId:"KWLAA4TJp59qW7nXZQF1kw"});`,
           }}
         />
       </body>
