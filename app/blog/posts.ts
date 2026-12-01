@@ -71,7 +71,7 @@ export const posts: Post[] = [
   excerpt: "Burned inbox and broken setup look almost identical on the surface. The fix is completely different. Here's how to tell which one you're dealing with.",
   body: `
 <p>Deliverability drops almost always get blamed on burned inboxes. But a large percentage of the time, the real culprit is something technical — a broken DNS record, a misconfigured tracking domain, or a sending limit that got hit. Getting this diagnosis right saves you from replacing infrastructure you didn't need to replace.</p>
-<p>Not sure where to start? <a href="/burned-domain-checker">Check if your domain is burned</a>.</p>
+<p>Not sure where to start? <a href="/problems/is-my-domain-burned">Check if your domain is burned</a>.</p>
 
 <h2>The key distinction</h2>
 <p>A <strong>burned inbox</strong> means the sending account or domain has accumulated enough negative reputation signals that providers are actively filtering its mail. A <strong>broken setup</strong> means something in the technical configuration stopped working — authentication failed, a record disappeared, or a new setting broke something that was previously fine.</p>
@@ -4800,7 +4800,7 @@ export const posts: Post[] = [
   excerpt: "Reply rates dropped. Is it copy? Targeting? Or deliverability? Here's the diagnostic framework to tell the difference — before you waste time rewriting emails that aren't being seen.",
   body: `
 <p>Reply rates have dropped on your cold email campaigns. They were at 3–5% and now they're below 1%. You're not sure if the problem is your email copy, your targeting, or whether your emails are not reaching the inbox at all.</p>
-<p>Getting no replies at all? Work through the <a href="/cold-email-no-replies">full troubleshooting checklist</a>.</p>
+<p>Getting no replies at all? Work through the <a href="/problems/reply-rate-dropped">full troubleshooting checklist</a>.</p>
 
 <h2>Why This Is Hard to Diagnose</h2>
 <p>Low reply rates have multiple possible causes, and they often overlap. Bad copy, bad targeting, and bad deliverability can all produce the same symptom: nobody responds. The danger is spending weeks rewriting copy and adjusting targeting when the emails are going to spam and nobody is even seeing them.</p>

@@ -72,7 +72,7 @@ export default function Home() {
       <div style={{ background: "var(--ink)", color: "#fff", textAlign: "center", padding: "9px 16px", fontSize: 13, lineHeight: 1.4 }}>
         <span style={{ fontWeight: 600 }}>Free placement tests</span>
         <span style={{ margin: "0 8px", padding: "2px 8px", borderRadius: 100, background: "var(--red)", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Coming soon</span>
-        <span style={{ color: "rgba(255,255,255,0.65)" }}>See exactly where your email lands at Gmail, Outlook, Yahoo and more.</span>
+        <span className="banner-sub" style={{ color: "rgba(255,255,255,0.65)" }}>See exactly where your email lands at Gmail, Outlook, Yahoo and more.</span>
       </div>
 
       {/* ── 1. HEADER ── */}
@@ -114,6 +114,7 @@ export default function Home() {
           .agent-cta-mobile { display: none; }
           .nav-toggle { display: none; }
           .nav-burger { display: none; }
+          @media (max-width: 640px) { .banner-sub { display: none; } }
 
           /* ── Mobile navigation ── */
           @media (max-width: 1180px) {
@@ -121,6 +122,7 @@ export default function Home() {
                fixed-position menu panel, collapsing it — disable on mobile */
             header { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
             .agent-cta { display: none; }
+            header .btn-red { margin-left: auto; }
             .main-nav .agent-cta-mobile {
               display: block; margin-top: 16px; padding: 14px 16px; border-radius: 10px;
               background: var(--ink); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600;
@@ -138,8 +140,9 @@ export default function Home() {
 
             .main-nav { display: none !important; }
             .nav-toggle:checked ~ .main-nav {
-              display: block !important; position: fixed; top: 54px; left: 0; right: 0; bottom: 0;
-              background: var(--paper); overflow-y: auto; -webkit-overflow-scrolling: touch;
+              display: block !important; position: absolute; top: 100%; left: 0; right: 0;
+              height: calc(100dvh - 54px); max-height: calc(100vh - 54px);
+              background: var(--paper); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
               padding: 8px 16px 40px; z-index: 100; border-top: 1px solid var(--border);
             }
             .main-nav .nav-item { width: 100%; position: static; }
@@ -216,15 +219,16 @@ export default function Home() {
                   </Link>
                 ))}
                 <div style={{ margin: "8px 0 4px", borderTop: "1px solid var(--border)" }} />
-                <p className="drop-head" style={{ marginTop: 8 }}>Guides</p>
+                <p className="drop-head" style={{ marginTop: 8 }}>Diagnose a problem</p>
                 {[
-                  { href: "/burned-domain-checker",                       label: "Is my domain burned?" },
-                  { href: "/blog/why-cold-emails-suddenly-going-to-spam", label: "Why emails go to spam" },
-                  { href: "/cold-email-no-replies",                       label: "Cold email getting no replies" },
-                  { href: "/domain-reputation-checker",                   label: "Check domain reputation" },
-                  { href: "/instantly-emails-going-to-spam",              label: "Instantly emails going to spam" },
-                  { href: "/smartlead-emails-going-to-spam",              label: "Smartlead emails going to spam" },
-                  { href: "/errors",                                      label: "Bounce & error code library" },
+                  { href: "/problems/cold-email-going-to-spam", label: "Cold email going to spam" },
+                  { href: "/problems/reply-rate-dropped",       label: "Reply rate suddenly dropped" },
+                  { href: "/problems/high-bounce-rate",         label: "High bounce rate" },
+                  { href: "/problems/domain-blacklisted",       label: "Domain blacklisted" },
+                  { href: "/problems/is-my-domain-burned",      label: "Is my domain burned?" },
+                  { href: "/problems/recover-burned-domain",    label: "Recover a burned domain" },
+                  { href: "/problems",                          label: "All problems" },
+                  { href: "/errors",                            label: "Bounce & error code library" },
                 ].map(({ href, label }) => (
                   <Link key={href} href={href} className="drop-item">
                     <span className="di-label">{label}</span>
@@ -450,7 +454,7 @@ export default function Home() {
                   <div>
                     <p className="drop-head">Google Workspace</p>
                     {[
-                      { href: "/blog/google-workspace-emails-go-to-spam",                label: "GWS emails going to spam" },
+                      { href: "/problems/google-workspace-emails-going-to-spam",          label: "GWS emails going to spam" },
                       { href: "/blog/google-workspace-deliverability-problems-causes-fixes", label: "GWS deliverability guide" },
                       { href: "/blog/google-workspace-spam-after-scaling",               label: "GWS spam after scaling" },
                       { href: "/blog/recover-damaged-google-workspace-setup",            label: "Recover a damaged GWS setup" },
@@ -464,7 +468,7 @@ export default function Home() {
                   <div>
                     <p className="drop-head">Microsoft 365</p>
                     {[
-                      { href: "/microsoft-365-emails-going-to-junk",          label: "M365 emails going to junk" },
+                      { href: "/problems/outlook-emails-going-to-junk",        label: "Outlook / M365 going to junk" },
                       { href: "/blog/microsoft-365-deliverability-fixes",    label: "M365 deliverability fixes" },
                       { href: "/blog/outlook-spam-diagnosis-fixes",           label: "Outlook spam diagnosis" },
                       { href: "/blog/why-outlook-filters-harder-than-gmail", label: "Why Outlook is harder" },
@@ -836,7 +840,8 @@ export default function Home() {
             {[
               { title: "BurnedInbox", links: [
                 { href: "/test",                  label: "Free domain check" },
-                { href: "/burned-domain-checker", label: "Is my domain burned?" },
+                { href: "/problems",              label: "Deliverability problems" },
+                { href: "/problems/is-my-domain-burned", label: "Is my domain burned?" },
                 { href: "/tools/burn-score",      label: "Burn score" },
                 { href: "/tools/warmup-ready",    label: "Warmup readiness" },
                 { href: "/errors",                label: "Error code library" },

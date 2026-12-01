@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Flame, ArrowRight, Clock } from "lucide-react";
 import { allPosts } from "./all-posts";
+import { PROBLEMS } from "@/lib/problems";
 
 export const metadata = {
   title: "Cold Email Deliverability Blog",
@@ -33,7 +34,19 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 16 }}>
+        <section aria-labelledby="problems-heading" style={{ marginBottom: 44, padding: "22px 22px 20px", background: "var(--paper)", border: "1px solid var(--border)", borderLeft: "3px solid var(--red)", borderRadius: 12 }}>
+          <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+            <h2 id="problems-heading" style={{ fontSize: 17, fontWeight: 700, color: "var(--ink)" }}>Start from the problem</h2>
+            <Link href="/problems" style={{ fontSize: 13, fontWeight: 600, color: "var(--red)", textDecoration: "none" }}>All problems →</Link>
+          </div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {PROBLEMS.map(p => (
+              <Link key={p.slug} href={p.path} style={{ fontSize: 13, fontWeight: 500, color: "var(--ink-2)", background: "var(--paper-2)", border: "1px solid var(--border)", borderRadius: 999, padding: "6px 12px", textDecoration: "none" }}>{p.label}</Link>
+            ))}
+          </div>
+        </section>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(320px, 100%), 1fr))", gap: 16 }}>
           {allPosts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="post-card" style={{ display: "block", textDecoration: "none", background: "var(--paper)", border: "1px solid var(--border)", borderRadius: 12, padding: "20px 22px", transition: "border-color 0.15s" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>

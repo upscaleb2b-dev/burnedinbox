@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { SUPERSEDED } from "./lib/superseded";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -9,6 +10,7 @@ const nextConfig: NextConfig = {
         destination: "https://burnedinbox.com/:path*",
         permanent: true,
       },
+      ...Object.entries(SUPERSEDED).map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
 };
