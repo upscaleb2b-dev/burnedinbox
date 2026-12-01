@@ -69,7 +69,7 @@ export function ProblemNav({ back }: { back: { href: string; label: string } }) 
         <span style={{ fontWeight: 700, fontSize: 14, letterSpacing: "-0.3px", color: "var(--ink)" }}>burned<span style={{ color: "var(--red)" }}>inbox</span></span>
       </Link>
       <div style={{ display: "flex", alignItems: "center", gap: 14, minWidth: 0 }}>
-        <Link href={back.href} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "var(--ink-3)", textDecoration: "none", whiteSpace: "nowrap" }}><ArrowLeft size={13} /> {back.label}</Link>
+        <Link href={back.href} className="pnav-back" style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 13, color: "var(--ink-3)", textDecoration: "none", whiteSpace: "nowrap" }}><ArrowLeft size={13} /> {back.label}</Link>
         <Link href="/test" style={{ display: "inline-flex", alignItems: "center", fontSize: 13, fontWeight: 600, color: "#fff", background: "var(--red)", padding: "7px 12px", borderRadius: 8, textDecoration: "none", whiteSpace: "nowrap" }}>Check my domain</Link>
       </div>
     </nav>
