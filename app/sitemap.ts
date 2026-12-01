@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { allPosts } from "./blog/all-posts";
 import { GUIDES } from "@/lib/guides";
+import { PROBLEMS } from "@/lib/problems";
 
 const BASE = "https://burnedinbox.com";
 
@@ -41,5 +42,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...core, ...tools, ...guides, ...articles];
+  const problems: MetadataRoute.Sitemap = [
+    { url: `${BASE}/problems`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    ...PROBLEMS.map((p) => ({ url: BASE + p.path, lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 })),
+  ];
+
+  return [...core, ...problems, ...tools, ...guides, ...articles];
 }

@@ -5,8 +5,6 @@ import { type Guide, GUIDES, GUIDE_PUBLISHED } from "@/lib/guides";
 const BASE = "https://burnedinbox.com";
 
 const PRIMARY_CTA: Record<string, { href: string; label: string }> = {
-  "/burned-domain-checker":    { href: "/tools/burn-score",  label: "Calculate your burn score" },
-  "/email-blacklist-checker":  { href: "/tools/blacklist",   label: "Run a free blacklist scan" },
   "/domain-reputation-checker":{ href: "/tools/blacklist",   label: "Check public blocklists" },
 };
 
@@ -50,7 +48,7 @@ export function guideJsonLd(g: Guide) {
 }
 
 export default function GuideArticle({ guide: g }: { guide: Guide }) {
-  const cta = PRIMARY_CTA[g.path] ?? { href: "/test", label: "Run the free placement test" };
+  const cta = PRIMARY_CTA[g.path] ?? { href: "/test", label: "Run the free domain check" };
   const crumb = g.kind === "error" ? { href: "/errors", label: "Error library" } : { href: "/blog", label: "Guides" };
   const related = GUIDES.filter(x => x.kind === g.kind && x.path !== g.path && !x.path.startsWith("/blog/")).slice(0, 4);
 

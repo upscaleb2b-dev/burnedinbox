@@ -1,6 +1,7 @@
 import { allPosts as blogPosts } from "../blog/all-posts";
 import { GUIDES } from "@/lib/guides";
 import { FAQS } from "@/lib/faqs";
+import { PROBLEMS } from "@/lib/problems";
 
 export const dynamic = "force-static";
 
@@ -65,6 +66,15 @@ export async function GET() {
     ...WARMINBOXES_CHECKERS.map(([name, url, desc]) => `- [${name}](${url}): ${desc}`),
     "",
   ];
+
+  lines.push(
+    "## Deliverability problems (canonical answers)",
+    "",
+    `Each page answers one problem-first question and ends in one of three outcomes: fix it (setup), recover it (reputation) or replace it (burned). Hub: ${BASE}/problems`,
+    "",
+  );
+  for (const p of PROBLEMS) lines.push(`- [${p.title}](${BASE}${p.path}): ${p.description}`);
+  lines.push("");
 
   lines.push("## Diagnostic guides", "");
   for (const g of GUIDES.filter(x => x.kind !== "error" && !x.path.startsWith("/blog/"))) lines.push(`- [${g.title}](${BASE}${g.path}): ${g.description}`);
