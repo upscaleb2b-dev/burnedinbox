@@ -2,9 +2,20 @@
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.burnedinbox.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.burnedinbox.com"
+        }
+      ],
       "destination": "https://burnedinbox.com/$1",
       "permanent": true
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/placement/sweep",
+      "schedule": "17 4 * * *"
     }
   ]
 }
