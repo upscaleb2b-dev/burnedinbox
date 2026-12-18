@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Flame, ArrowLeft, CheckCircle2, XCircle, AlertTriangle,
@@ -74,7 +74,7 @@ function ScoreRing({ score }: { score: number }) {
 
 // ── Stages ────────────────────────────────────────────────────────────────────
 
-function FormStage({ onSubmit }: { onSubmit: (domain: string) => Promise<void> }) {
+function FormStage({ onSubmit, placementLive }: { onSubmit: (domain: string) => Promise<void>; placementLive: boolean }) {
   const [val, setVal] = useState("");
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
@@ -139,7 +139,9 @@ function FormStage({ onSubmit }: { onSubmit: (domain: string) => Promise<void> }
           </div>
         ))}
         <p style={{ fontSize: 12, color: "var(--ink-4)", marginTop: 4 }}>
-          Free placement tests across Gmail, Outlook, Yahoo and iCloud are coming soon.
+          {placementLive
+            ? "Then run a free placement test: send one email and see inbox or spam at each provider."
+            : "Free placement tests across Gmail, Outlook, Yahoo and iCloud are coming soon."}
         </p>
       </div>
     </div>
@@ -197,7 +199,47 @@ function SelfTestCard() {
   );
 }
 
-function ResultStage({ test, onReset, onRetest }: { test: TestState; onReset: () => void; onRetest: () => void }) {
+type PlacementStatus = { enabled: boolean; providers: string[]; seeds: number };
+
+function usePlacementStatus(): PlacementStatus | null {
+  const [s, setS] = useState<PlacementStatus | null>(null);
+  useEffect(() => {
+    fetch("/api/placement/status").then(r => r.json()).then(setS).catch(() => setS({ enabled: false, providers: [], seeds: 0 }));
+  }, []);
+  return s;
+}
+
+function PlacementStartCard({ domain, status }: { domain: string; status: PlacementStatus }) {
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const start = async () => {
+    setBusy(true); setErr("");
+    track("bi_diagnostic_start", { tool_name: "placement_test" });
+    try {
+      const res = await fetch("/api/placement", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ domain }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Couldn't start the test.");
+      location.href = `/placement/${data.id}`;
+    } catch (e) { setErr(e instanceof Error ? e.message : "Couldn't start the test."); setBusy(false); }
+  };
+  return (
+    <div className="card" style={{ padding: 24, borderLeft: "3px solid var(--red)" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
+        <p style={{ fontWeight: 700, fontSize: 15, color: "var(--ink)" }}>Now see where your email actually lands</p>
+        <span style={{ fontSize: 10, fontWeight: 700, padding: "3px 9px", borderRadius: 100, background: "var(--green-dim)", color: "var(--green)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Free placement test</span>
+      </div>
+      <p style={{ fontSize: 13, color: "var(--ink-3)", lineHeight: 1.7, marginBottom: 16 }}>
+        Send your real campaign email to {status.seeds} seed inboxes across {status.providers.join(", ")}. We&apos;ll show inbox, Promotions or spam for each, with the SPF, DKIM and DMARC results the receiver saw. Takes about 5 minutes.
+      </p>
+      {err && <p style={{ fontSize: 13, color: "var(--red)", marginBottom: 12 }}>{err}</p>}
+      <button onClick={start} disabled={busy} className="btn btn-red" style={{ fontSize: 13 }}>
+        <Inbox size={13} /> {busy ? "Starting…" : `Start a placement test for ${domain}`}
+      </button>
+    </div>
+  );
+}
+
+function ResultStage({ test, onReset, onRetest, placement }: { test: TestState; onReset: () => void; onRetest: () => void; placement: PlacementStatus | null }) {
   const failCount = test.checks.filter(c => c.status === "fail").length;
   const level = failCount > 0 || test.score < 45 ? "risk" : test.score < 80 ? "attention" : "healthy";
   const verdictLabel = level === "healthy" ? "Domain looks healthy" : level === "attention" ? "Needs attention" : "Domain at risk";
@@ -322,7 +364,7 @@ function ResultStage({ test, onReset, onRetest }: { test: TestState; onReset: ()
         </div>
       )}
 
-      <SelfTestCard />
+      {placement?.enabled ? <PlacementStartCard domain={test.domain} status={placement} /> : <SelfTestCard />}
 
       {/* What to fix */}
       {needsFix.length > 0 && (
@@ -349,6 +391,7 @@ function ResultStage({ test, onReset, onRetest }: { test: TestState; onReset: ()
 export default function TestPage() {
   const [stage, setStage] = useState<Stage>("form");
   const [test, setTest] = useState<TestState | null>(null);
+  const placement = usePlacementStatus();
 
   const handleSubmit = async (raw: string) => {
     const domain = raw.includes("@") ? raw.split("@")[1] : raw.replace(/^https?:\/\//, "").split("/")[0].toLowerCase().trim();
@@ -430,8 +473,8 @@ export default function TestPage() {
 
       {/* Content */}
       <main style={{ maxWidth: 1100, margin: "0 auto", padding: "32px 24px 64px" }}>
-        {stage === "form" && <FormStage onSubmit={handleSubmit} />}
-        {stage === "result" && test && <ResultStage test={test} onReset={handleReset} onRetest={handleRetest} />}
+        {stage === "form" && <FormStage onSubmit={handleSubmit} placementLive={!!placement?.enabled} />}
+        {stage === "result" && test && <ResultStage test={test} onReset={handleReset} onRetest={handleRetest} placement={placement} />}
       </main>
 
       <div style={{ textAlign: "center", paddingBottom: 32, fontSize: 12, color: "var(--ink-4)" }}>
