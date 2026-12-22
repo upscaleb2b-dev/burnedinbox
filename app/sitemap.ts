@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { allPosts } from "./blog/all-posts";
 import { GUIDES } from "@/lib/guides";
 import { PROBLEMS } from "@/lib/problems";
+import { PLACEMENT_LIVE } from "@/lib/engine";
 
 const BASE = "https://burnedinbox.com";
 
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core: MetadataRoute.Sitemap = [
     { url: BASE,            lastModified: now, changeFrequency: "weekly",  priority: 1.0 },
     { url: `${BASE}/test`,  lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    ...(PLACEMENT_LIVE ? ["/placement", "/plugin", "/partners"] : []).map((p) => ({ url: BASE + p, lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 })),
     { url: `${BASE}/blog`,  lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
   ];
 

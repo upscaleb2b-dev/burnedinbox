@@ -1,0 +1,11 @@
+{
+  "name": "burnedinbox",
+  "owner": { "name": "BurnedInbox", "url": "https://burnedinbox.com" },
+  "plugins": [
+    {
+      "name": "burnedinbox",
+      "source": "./plugins/burnedinbox",
+      "description": "Free inbox placement tests: see whether your email lands in the inbox, a tab or spam at Google and Microsoft."
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FAQS } from "@/lib/faqs";
+import { PLACEMENT_LIVE } from "@/lib/engine";
 import { allPosts } from "./blog/all-posts";
 import {
   ArrowRight, Flame, CheckCircle2, XCircle, AlertTriangle,
@@ -30,7 +31,7 @@ const homeJsonLd = {
       name: "BurnedInbox",
       url: "https://burnedinbox.com",
       logo: "https://burnedinbox.com/icon.png",
-      description: "Free email authentication and blacklist check for cold emailers, agencies and outbound teams. Free placement tests coming soon.",
+      description: `Free email authentication and blacklist check for cold emailers, agencies and outbound teams. ${PLACEMENT_LIVE ? "Free inbox placement tests at Google and Microsoft." : "Free placement tests coming soon."}`,
     },
     {
       "@type": "WebSite",
@@ -71,8 +72,9 @@ export default function Home() {
       {/* Announcement banner */}
       <div style={{ background: "var(--ink)", color: "#fff", textAlign: "center", padding: "9px 16px", fontSize: 13, lineHeight: 1.4 }}>
         <span style={{ fontWeight: 600 }}>Free placement tests</span>
-        <span style={{ margin: "0 8px", padding: "2px 8px", borderRadius: 100, background: "var(--red)", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>Coming soon</span>
-        <span className="banner-sub" style={{ color: "rgba(255,255,255,0.65)" }}>See exactly where your email lands at Gmail, Outlook, Yahoo and more.</span>
+        <span style={{ margin: "0 8px", padding: "2px 8px", borderRadius: 100, background: "var(--red)", fontSize: 11, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.05em" }}>{PLACEMENT_LIVE ? "New" : "Coming soon"}</span>
+        <span className="banner-sub" style={{ color: "rgba(255,255,255,0.65)" }}>See where your email lands at Google and Microsoft.</span>
+        {PLACEMENT_LIVE && <Link href="/placement" prefetch={false} style={{ color: "#fff", fontWeight: 600, marginLeft: 8 }}>Run a test</Link>}
       </div>
 
       {/* ── 1. HEADER ── */}
@@ -196,6 +198,7 @@ export default function Home() {
                 <p className="drop-head">BurnedInbox</p>
                 {[
                   { href: "/test",               label: "Free domain check",     desc: "Auth & blacklists" },
+                  ...(PLACEMENT_LIVE ? [{ href: "/placement", label: "Placement test", desc: "Inbox, tab or spam" }] : []),
                   { href: "/tools/burn-score",   label: "Burn score calculator", desc: "Domain health" },
                   { href: "/tools/warmup-ready", label: "Warmup readiness",      desc: "Ready to send?" },
                 ].map(({ href, label, desc }) => (
@@ -564,11 +567,11 @@ export default function Home() {
           </h1>
 
           <p style={{ ...S.body, fontSize: 17, maxWidth: 540, margin: "0 auto 36px" }}>
-            BurnedInbox checks your SPF, DKIM, DMARC and domain blacklists in seconds, so you can spot setup issues before they hurt campaigns. Free inbox placement tests are coming soon.
+            BurnedInbox checks your SPF, DKIM, DMARC and domain blacklists in seconds, so you can spot setup issues before they hurt campaigns. {PLACEMENT_LIVE ? "Then send one email and see where it lands." : "Free inbox placement tests are coming soon."}
           </p>
 
           <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/test" className="btn btn-red" style={{ padding: "12px 26px", fontSize: 15 }}>
+            <Link href={PLACEMENT_LIVE ? "/placement" : "/test"} prefetch={false} className="btn btn-red" style={{ padding: "12px 26px", fontSize: 15 }}>
               <Flame size={15} /> Test my inbox
             </Link>
             <Link href="/test" className="btn btn-ghost" style={{ padding: "12px 22px", fontSize: 15 }}>
@@ -619,7 +622,9 @@ export default function Home() {
             {[
               { n: "01", title: "Enter your domain", desc: "Type your domain or email address. No account, no email to send." },
               { n: "02", title: "Get your results", desc: "SPF, DKIM, DMARC and domain blacklists checked live, with a health score and what to fix first." },
-              { n: "03", title: "Check your own inbox", desc: "Send a test to your own Gmail and Outlook to see where it lands. Free seed placement tests are coming soon." },
+              PLACEMENT_LIVE
+                ? { n: "03", title: "See where you land", desc: "Send one real email to our Google and Microsoft inboxes. See inbox, tab or spam for each." }
+                : { n: "03", title: "Check your own inbox", desc: "Send a test to your own Gmail and Outlook to see where it lands. Free seed placement tests are coming soon." },
             ].map(({ n, title, desc }, i) => (
               <div key={n} style={{ padding: "40px 36px", background: "var(--paper)", borderRight: i < 2 ? "1px solid var(--border)" : "none" }}>
                 <p style={{ fontFamily: "'Geist Mono', monospace", fontSize: 12, fontWeight: 600, color: "var(--red)", marginBottom: 20 }}>{n}</p>
@@ -840,6 +845,7 @@ export default function Home() {
             {[
               { title: "BurnedInbox", links: [
                 { href: "/test",                  label: "Free domain check" },
+                ...(PLACEMENT_LIVE ? [{ href: "/placement", label: "Placement test" }, { href: "/plugin", label: "Claude and ChatGPT plugin" }, { href: "/partners", label: "Partners" }] : []),
                 { href: "/problems",              label: "Deliverability problems" },
                 { href: "/problems/is-my-domain-burned", label: "Is my domain burned?" },
                 { href: "/tools/burn-score",      label: "Burn score" },
