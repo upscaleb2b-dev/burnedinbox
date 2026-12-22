@@ -6,12 +6,25 @@ Email deliverability & inbox placement tester for marketers.
 **Partner:** https://warminboxes.com
 
 ## Pages
-- `/` — Landing page (red/white, editorial bold)
-- `/test` — Live inbox placement tester (3-stage flow)
+- `/` — Landing page
+- `/test` — Domain check (SPF, DKIM, DMARC, blacklists)
+- `/placement` — Inbox placement test
+- `/plugin` — Set-up steps for Claude and ChatGPT
+- `/partners` — The test in a partner's brand
 
-## API Routes
-- `POST /api/start-test` — Takes `{domain, email}`, returns seed address + DNS analysis
-- `GET /api/check-result?id=&domain=&elapsed=` — Polls for email receipt, returns verdict
+## Placement test
+The test runs on a separate service. `app/placement/[[...path]]` and `app/mcp`
+pass requests to it (`lib/engine.ts`) and it draws its own pages.
+
+| Variable | |
+|---|---|
+| `PLACEMENT_ENGINE_URL` | The service's address, no path. Unset, `/placement` goes to `/test` |
+| `PLACEMENT_PROXY_KEY` | Shared secret with the service |
+| `NEXT_PUBLIC_PLACEMENT_LIVE` | `1` replaces the "coming soon" copy and adds the menu links. Read at build time |
+| `OPENAI_APPS_CHALLENGE` | Only while submitting the plugin to ChatGPT's directory |
+
+`npm test` checks the proxy. The Claude plugin is in `plugins/burnedinbox`,
+listed by `.claude-plugin/marketplace.json`.
 
 ## Stack
 Next.js 15 · Tailwind CSS · IBM Plex Mono · Bebas Neue · Vercel

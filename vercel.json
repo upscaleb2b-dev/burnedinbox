@@ -11,11 +11,5 @@
       "destination": "https://burnedinbox.com/$1",
       "permanent": true
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/placement/sweep",
-      "schedule": "17 4 * * *"
-    }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "name": "burnedinbox",
+  "version": "1.0.0",
+  "description": "Free inbox placement tests: see whether your email lands in the inbox, a tab or spam at Google and Microsoft.",
+  "author": { "name": "BurnedInbox", "url": "https://burnedinbox.com" },
+  "homepage": "https://burnedinbox.com/plugin",
+  "keywords": ["email", "deliverability", "inbox placement", "spam", "cold email"]
+}

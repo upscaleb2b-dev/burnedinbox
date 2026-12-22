@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "burnedinbox": { "type": "http", "url": "https://burnedinbox.com/mcp" }
+  }
+}

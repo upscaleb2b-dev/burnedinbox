@@ -1,10 +1,12 @@
+import { PLACEMENT_LIVE } from "@/lib/engine";
+
 export const FAQS = [
   { q: "What is an inbox placement test?",
     a: "An inbox placement test sends a real email from your setup to seed mailboxes at providers like Gmail and Outlook, then reports whether it landed in the primary inbox, the promotions tab, or spam. It tells you where your cold email actually goes, which open rates alone cannot." },
   { q: "How do I know if my cold email domain is burned?",
     a: "A burned domain shows three signs together: emails landing in spam at Gmail or Outlook, a listing on a major blacklist such as Spamhaus or Barracuda, and reply rates that dropped sharply while volume stayed the same. Run the free BurnedInbox test to check all three in one pass." },
   { q: "What does BurnedInbox check?",
-    a: "BurnedInbox checks SPF, DKIM and DMARC authentication, checks the domain against SURBL and the Spamhaus Domain Block List (reporting honestly when a list refuses the lookup), and combines them into a 0–100 health score with a list of what to fix. Free inbox placement tests across Gmail, Outlook, Yahoo and iCloud are coming soon; until then, the result explains how to check placement in your own inbox." },
+    a: `BurnedInbox checks SPF, DKIM and DMARC authentication, checks the domain against SURBL and the Spamhaus Domain Block List (reporting honestly when a list refuses the lookup), and combines them into a 0–100 health score with a list of what to fix. ${PLACEMENT_LIVE ? "Its free placement test then shows whether a real email lands in the inbox, another tab or spam at Google and Microsoft." : "Free inbox placement tests across Gmail, Outlook, Yahoo and iCloud are coming soon; until then, the result explains how to check placement in your own inbox."}` },
   { q: "Is BurnedInbox free?",
     a: "Yes. Every BurnedInbox tool, including the domain check, is free to use with no account and no credit card." },
   { q: "Can a burned domain recover?",
